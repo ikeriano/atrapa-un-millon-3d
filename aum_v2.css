@@ -1,0 +1,429 @@
+/* Atrapa un Millón v2.0 — Diseño Menú estilo ¡Ahora Caigo! + Rotulación TV Antena 3 */
+
+/* Menú principal estilo ¡Ahora Caigo! (2 columnas sobre el plató 3D vivo) */
+#menu.screen {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 2.4vw !important;
+  padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)) !important;
+  background: linear-gradient(90deg, rgba(4, 12, 42, 0.52) 0%, rgba(4, 12, 42, 0.16) 48%, rgba(4, 12, 42, 0.72) 100%) !important;
+  overflow: hidden !important;
+}
+#menu.screen.hidden {
+  display: none !important;
+}
+
+#menu .aum-menu-left {
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: auto;
+  position: relative;
+  height: 100%;
+}
+#menu .aum-menu-left img.logo {
+  width: min(340px, 38vw) !important;
+  max-height: 54vh !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.7)) !important;
+}
+#menu .aum-badge-3d {
+  display: inline-block;
+  padding: 5px 22px;
+  border-radius: 999px;
+  border: 2px solid #f4c842;
+  background: rgba(8, 18, 56, 0.78);
+  color: #ffe066;
+  font: 900 clamp(12px, 2.2vh, 18px) Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+#menu .aum-left-foot {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#menu .aum-ver-tag {
+  color: rgba(255, 255, 255, 0.78);
+  font: 700 12px Arial, sans-serif;
+  text-shadow: 0 1px 4px #000;
+}
+#menu #btnLang.lang {
+  padding: 5px 11px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(255, 224, 120, 0.75) !important;
+  background: rgba(8, 20, 64, 0.78) !important;
+  color: #fff !important;
+  font: 800 11px Arial, sans-serif !important;
+  cursor: pointer;
+}
+
+/* Columna derecha scrollable de píldoras doradas y azules (idéntica a ¡Ahora Caigo!) */
+#menu .aum-menu-right {
+  flex: 1 1 54%;
+  max-width: 540px;
+  height: calc(100% - 8px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 6px 14px 2px;
+  -webkit-overflow-scrolling: touch;
+}
+#menu .aum-menu-right::-webkit-scrollbar { width: 5px; }
+#menu .aum-menu-right::-webkit-scrollbar-thumb { background: rgba(255, 214, 70, 0.55); border-radius: 99px; }
+
+.aum-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  border: 2px solid #fff3b8;
+  background: linear-gradient(180deg, #ffe26a 0%, #f5b41e 55%, #e29108 100%);
+  color: #241400;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, filter 0.12s ease;
+  flex-shrink: 0;
+}
+.aum-pill:hover, .aum-pill:active {
+  transform: scale(1.015);
+  filter: brightness(1.06);
+}
+.aum-pill.blue {
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #2b7cff 0%, #1754d4 58%, #0d3699 100%);
+  color: #ffffff;
+}
+.aum-pill .ico {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 24, 58, 0.85);
+  color: #ffd95a;
+  font-size: 16px;
+  border: 1.5px solid rgba(255, 232, 140, 0.85);
+}
+.aum-pill.blue .ico {
+  background: rgba(255, 214, 70, 0.2);
+  border-color: rgba(190, 225, 255, 0.9);
+  color: #fff;
+}
+.aum-pill .txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+.aum-pill .ttl {
+  font: 900 clamp(13px, 2.3vh, 17px) Arial, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aum-pill .sub {
+  font: 600 clamp(10px, 1.6vh, 12px) Arial, sans-serif;
+  opacity: 0.86;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.aum-inv-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #ffd84a;
+  color: #241400;
+  font: 900 10px Arial, sans-serif;
+  vertical-align: middle;
+}
+
+/* Submenú compacto de Especiales TV dentro de la columna */
+.aum-spec-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 4px 2px;
+  flex-shrink: 0;
+}
+.aum-spec-btn {
+  padding: 7px 10px;
+  border-radius: 14px;
+  border: 1.5px solid #93c5fd;
+  background: rgba(12, 34, 102, 0.86);
+  color: #e6f2ff;
+  font: 800 11.5px Arial, sans-serif;
+  cursor: pointer;
+  text-align: center;
+}
+.aum-spec-btn:hover { background: rgba(24, 68, 178, 0.95); }
+
+/* Ocultar viejos bloques redundantes si aún existen */
+#menu .btns.aum-legacy-hidden,
+#menu .specials.aum-legacy-hidden,
+#menu .menuFoot.aum-legacy-hidden {
+  display: none !important;
+}
+
+/* Responsive compacto para Redmi A2 (800x360) */
+@media (max-height: 410px) {
+  #menu .aum-menu-left img.logo { max-height: 52vh !important; }
+  .aum-pill { padding: 6px 12px 6px 8px; gap: 8px; }
+  .aum-pill .ico { width: 26px; height: 26px; flex-basis: 26px; font-size: 13px; }
+  .aum-pill .ttl { font-size: 13px; }
+  .aum-pill .sub { font-size: 10px; }
+  #menu .aum-menu-right { gap: 6px; }
+}
+
+/* ===== ROTULACIÓN TELEVISIVA ANTENA 3 ===== */
+
+/* Mosca animada de Antena 3 (esquina inferior derecha, regulable por --a3-scale) */
+#aumMoscaA3 {
+  --a3-base: clamp(28px, 6.2vh, 46px);
+  --a3-scale: 1;
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 99960;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  transform-origin: bottom right;
+  transform: scale(var(--a3-scale));
+  transition: opacity 0.35s ease, transform 0.2s ease;
+}
+#aumMoscaA3.hidden { opacity: 0; visibility: hidden; }
+#aumMoscaA3 .a3-wrap {
+  position: relative;
+  width: var(--a3-base);
+  height: calc(var(--a3-base) * 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#aumMoscaA3 .a3-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+#aumMoscaA3.st-blanca .a3-img {
+  opacity: 0.9;
+  animation: aumA3Pulse 10s ease-in-out infinite !important;
+  animation-duration: 10s !important;
+}
+#aumMoscaA3.st-tricolor .a3-wrap {
+  background: linear-gradient(135deg, #ff7a00 0%, #ff3d00 45%, #ffbe00 100%);
+  -webkit-mask-image: url('aps/logos/antena3_blanco_v2.png');
+  mask-image: url('aps/logos/antena3_blanco_v2.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: aumA3Pulse 7s ease-in-out infinite !important;
+  animation-duration: 7s !important;
+}
+#aumMoscaA3.st-tricolor .a3-img { opacity: 0; }
+#aumMoscaA3.st-origami .a3-img {
+  animation: aumA3Origami 9s ease-in-out infinite !important;
+  animation-duration: 9s !important;
+}
+#aumMoscaA3 .a3-shine {
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+  -webkit-mask-image: url('aps/logos/antena3_blanco_v2.png');
+  mask-image: url('aps/logos/antena3_blanco_v2.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: aumA3Shine 6s ease-in-out infinite !important;
+  animation-duration: 6s !important;
+}
+#aumMoscaA3 .a3-tp {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  background: #16a34a;
+  color: #fff;
+  font: 900 9px Arial, sans-serif;
+  padding: 1px 4px;
+  border-radius: 5px;
+  border: 1px solid #fff;
+  line-height: 1.1;
+}
+#aumMoscaA3 .a3-hd {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #fff;
+  font: 900 9px Arial, sans-serif;
+  padding: 1px 4px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+@keyframes aumA3Pulse {
+  0%, 82%, 100% { opacity: 0.86; transform: scale(1); }
+  90% { opacity: 1; transform: scale(1.07); }
+}
+@keyframes aumA3Origami {
+  0%, 78%, 100% { transform: perspective(200px) rotateY(0deg); }
+  88% { transform: perspective(200px) rotateY(360deg); }
+}
+@keyframes aumA3Shine {
+  0%, 72% { opacity: 0; transform: translateX(-110%); }
+  84% { opacity: 0.95; transform: translateX(0%); }
+  96%, 100% { opacity: 0; transform: translateX(110%); }
+}
+
+/* Hashtag TV arriba a la izquierda */
+#aumTvHashtag {
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left));
+  top: max(10px, env(safe-area-inset-top));
+  z-index: 99950;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.88);
+  font: 900 clamp(12px, 2.2vh, 17px) Arial, sans-serif;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  background: rgba(6, 18, 60, 0.38);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(147, 197, 253, 0.32);
+}
+#aumTvHashtag.hidden { display: none; }
+
+/* Autopromo TV arriba a la derecha (sin pisar #topBtns) */
+#aumTvPromo {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  top: max(10px, env(safe-area-inset-top));
+  z-index: 99950;
+  pointer-events: none;
+  text-align: right;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.4s ease;
+}
+#aumTvPromo.hidden { opacity: 0; visibility: hidden; }
+#aumTvPromo .p1 { font: 900 clamp(10px, 1.7vh, 13px) Arial, sans-serif; color: #ffe066; letter-spacing: 0.06em; }
+#aumTvPromo .p2 { font: 700 clamp(9px, 1.5vh, 11px) Arial, sans-serif; color: #e2efff; opacity: 0.92; }
+
+/* Rótulo animado de ronda / dinero */
+#aumTvBanner {
+  position: fixed;
+  left: 50%;
+  top: 52px;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 99955;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+  padding: 7px 22px;
+  border-radius: 999px;
+  border: 2px solid #ffd84a;
+  background: linear-gradient(90deg, rgba(10, 26, 86, 0.94), rgba(26, 62, 168, 0.94));
+  color: #fff;
+  font: 900 clamp(13px, 2.3vh, 17px) Arial, sans-serif;
+  letter-spacing: 0.05em;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+#aumTvBanner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Panel de Opciones v2 estilo ¡Ahora Caigo! */
+.aum-v2-opts-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #ffd84a;
+  background: rgba(6, 18, 66, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+}
+.aum-v2-opts-box h4 {
+  margin: 0;
+  color: #ffd84a;
+  font: 900 14px Arial, sans-serif;
+  letter-spacing: 0.04em;
+}
+.aum-v2-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 700 12.5px Arial, sans-serif;
+  color: #eef6ff;
+}
+.aum-v2-size-btns {
+  display: flex;
+  gap: 5px;
+}
+.aum-v2-size-btns button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #93c5fd;
+  background: #102a72;
+  color: #fff;
+  font: 800 11.5px Arial, sans-serif;
+  cursor: pointer;
+}
+.aum-v2-size-btns button.sel {
+  border-color: #fff3b8;
+  background: linear-gradient(#ffe066, #eb9c0c);
+  color: #261400;
+}
+.aum-v2-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.aum-v2-slider-row input[type=range] {
+  flex: 1;
+  accent-color: #ffd84a;
+}
+.aum-v2-chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 12px Arial, sans-serif;
+  color: #eef6ff;
+  cursor: pointer;
+}
+.aum-v2-chk input { width: 16px; height: 16px; accent-color: #ffd84a; }
