@@ -147,7 +147,7 @@
     lfoot.className = 'aum-left-foot';
     const ver = document.createElement('span');
     ver.className = 'aum-ver-tag';
-    ver.textContent = 'v2.0';
+    ver.textContent = 'v2.1';
     lfoot.appendChild(ver);
     if (langBtn) lfoot.appendChild(langBtn);
     left.appendChild(lfoot);

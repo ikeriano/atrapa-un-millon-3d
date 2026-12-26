@@ -8,7 +8,8 @@
 (function () {
   'use strict';
 
-  const TOTAL_DUR = 19.8;
+  const STUDIO_START = 13.8;
+  const TOTAL_DUR = 23.0;
 
   function makeFajoTexture(T, bn) {
     const cv = document.createElement('canvas');
@@ -88,7 +89,7 @@
         '<div style="position:absolute;right:18px;top:14px;color:#ddd;font:700 13px monospace;text-shadow:0 1px 4px #000">1.000.000 € · SEGURIDAD MÁX.</div>' +
       '</div>' +
       '<div id="aumCabFlash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .12s"></div>' +
-      '<button id="aumCabSkip" type="button" style="position:absolute;right:16px;bottom:16px;z-index:5;padding:9px 18px;border-radius:999px;border:2px solid #ffe078;background:rgba(6,16,56,.82);color:#fff;font:900 14px Arial,sans-serif;cursor:pointer;letter-spacing:.5px">⏭ Saltar</button>';
+      '<button id="aumCabSkip" type="button" style="position:absolute;left:16px;bottom:16px;z-index:5;padding:9px 18px;border-radius:999px;border:2px solid #ffe078;background:rgba(6,16,56,.82);color:#fff;font:900 14px Arial,sans-serif;cursor:pointer;letter-spacing:.5px">⏭ Saltar</button>';
     document.body.appendChild(wrap);
 
     const canvas = wrap.querySelector('#aumCabCanvas');
@@ -305,90 +306,85 @@
     glint.position.z = 0.78;
     logoHero.add(glint);
 
-    // ===== ESCENA 4 (14.2–19.8s): Entrada al plató 3D azul + bajada del ascensor transparente =====
-    const sc4 = new T.Scene();
-    sc4.background = new T.Color(0x061038);
-    sc4.fog = new T.Fog(0x061038, 16, 48);
-    sc4.add(new T.HemisphereLight(0x88c8ff, 0x1a0c44, 1.3));
-    const s4Key = new T.DirectionalLight(0xffffff, 1.3);
-    s4Key.position.set(4, 10, 8);
-    sc4.add(s4Key);
+    // ===== TRAMO FINAL (13.8–23.0s): BARRIDO REAL EN EL PLATÓ 3D EN VIVO DEL JUEGO =====
+    let studioEntered = false;
+    let savedMenuHidden = true;
+    let savedOverlayHidden = true;
+    let savedCamMode = null;
 
-    // Suelo de cristal + aros luminosos
-    const s4Floor = new T.Mesh(new T.CircleGeometry(18, 64), new T.MeshStandardMaterial({ color: 0x0e1d4a, roughness: 0.25, metalness: 0.5 }));
-    s4Floor.rotation.x = -Math.PI / 2;
-    sc4.add(s4Floor);
-    const s4Ring = new T.Mesh(new T.TorusGeometry(4.6, 0.06, 8, 72), new T.MeshBasicMaterial({ color: 0x26c8ff }));
-    s4Ring.rotation.x = Math.PI / 2; s4Ring.position.y = 0.04; sc4.add(s4Ring);
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smooth(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+    function lerp3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
 
-    // Mesa semicircular con las 4 trampillas azul luminoso
-    const s4Table = new T.Mesh(new T.CylinderGeometry(3.4, 3.4, 0.14, 48, 1, false, -Math.PI * 0.65, Math.PI * 1.3),
-      new T.MeshStandardMaterial({ color: 0xdbe8fa, metalness: 0.35, roughness: 0.2 }));
-    s4Table.position.y = 1.05;
-    sc4.add(s4Table);
-    const s4TableRim = new T.Mesh(new T.TorusGeometry(3.42, 0.045, 8, 64), new T.MeshBasicMaterial({ color: 0x24c4ff }));
-    s4TableRim.rotation.x = Math.PI / 2; s4TableRim.position.y = 1.04; sc4.add(s4TableRim);
-
-    for (let i = 0; i < 4; i++) {
-      const a = -0.78 + i * 0.52;
-      const td = new T.Mesh(new T.BoxGeometry(0.95, 0.06, 0.95), new T.MeshBasicMaterial({ color: 0x18d4ff }));
-      td.position.set(Math.sin(a) * 2.5, 1.13, Math.cos(a) * 2.5);
-      td.rotation.y = a;
-      sc4.add(td);
-    }
-
-    // Ascensor transparente bajando el cubo de 1.000.000 € (plano_26..33)
-    const s4Elev = new T.Group();
-    s4Elev.position.set(-2.9, 0, 1.4);
-    const railM = new T.MeshStandardMaterial({ color: 0xc0d6f0, metalness: 0.85, roughness: 0.2 });
-    [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]].forEach(([rx, rz]) => {
-      const r = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 10, 8), railM);
-      r.position.set(rx, 5, rz);
-      s4Elev.add(r);
-    });
-    const s4Car = new T.Group();
-    s4Car.position.y = 6.2;
-    s4Car.add(new T.Mesh(new T.BoxGeometry(1.36, 0.12, 1.36), railM));
-    for (let ly = 0; ly < 4; ly++) {
-      for (let gx = 0; gx < 3; gx++) {
-        for (let gz = 0; gz < 3; gz++) {
-          const b = new T.Mesh(new T.BoxGeometry(0.32, 0.14, 0.22), colFajoMat);
-          b.position.set(-0.36 + gx * 0.36, 0.15 + ly * 0.155, -0.26 + gz * 0.26);
-          s4Car.add(b);
-        }
+    function setLiveStudioCam(pos, look) {
+      const A = window.__aum;
+      if (!A) return;
+      if (A.cam) {
+        A.cam.mode = 'show';
+        if (A.cam.pos) A.cam.pos.set(pos[0], pos[1], pos[2]);
+        if (A.cam.tPos) A.cam.tPos.set(pos[0], pos[1], pos[2]);
+        if (A.cam.look) A.cam.look.set(look[0], look[1], look[2]);
+        if (A.cam.tLook) A.cam.tLook.set(look[0], look[1], look[2]);
+      }
+      if (A.camera) {
+        A.camera.position.set(pos[0], pos[1], pos[2]);
+        A.camera.lookAt(look[0], look[1], look[2]);
       }
     }
-    s4Elev.add(s4Car);
-    sc4.add(s4Elev);
 
-    // Pantallón gigante detrás con el logo dorado
-    const scrBack = new T.Mesh(new T.PlaneGeometry(11.5, 4.8), new T.MeshBasicMaterial({ map: goldTex }));
-    scrBack.position.set(0, 5.4, -8.5);
-    sc4.add(scrBack);
-    const scrBg = new T.Mesh(new T.PlaneGeometry(11.8, 5.1), new T.MeshBasicMaterial({ color: 0xe6f2ff }));
-    scrBg.position.set(0, 5.4, -8.55);
-    sc4.add(scrBg);
-    const scrFrame = new T.Mesh(new T.PlaneGeometry(12.4, 5.7), new T.MeshBasicMaterial({ color: 0x5c4dff }));
-    scrFrame.position.set(0, 5.4, -8.6);
-    sc4.add(scrFrame);
+    function enterLiveStudio(p) {
+      const A = window.__aum;
+      if (!studioEntered) {
+        studioEntered = true;
+        if (window.__aumV2Plato && window.__aumV2Plato.dropElevator) {
+          window.__aumV2Plato.dropElevator();
+        }
+        if (A && A.host && A.host.userData) A.host.userData.mood = 'point';
+        if (A && A.pair && A.pair[0] && A.pair[0].userData) A.pair[0].userData.mood = 'cheer';
+        if (A && A.pair && A.pair[1] && A.pair[1].userData) A.pair[1].userData.mood = 'idle';
+        if (A && A.scr) { A.scr.mode = 'logo'; if (A.drawScreen) A.drawScreen(); }
+      }
+      // Transparencia total del overlay para enseñar el plató 3D REAL del juego
+      wrap.style.background = 'transparent';
+      canvas.style.opacity = '0';
+      canvas.style.pointerEvents = 'none';
 
-    // Aros luminosos techo + haces blancos/cian
-    const cRing = new T.Mesh(new T.TorusGeometry(6.8, 0.12, 8, 72), new T.MeshBasicMaterial({ color: 0xffffff }));
-    cRing.rotation.x = Math.PI / 2; cRing.position.y = 9.2; sc4.add(cRing);
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      const bm = new T.Mesh(
-        new T.ConeGeometry(0.95, 13, 10, 1, true),
-        new T.MeshBasicMaterial({ color: i % 2 ? 0x38d0ff : 0xffffff, transparent: true, opacity: 0.14, side: T.DoubleSide, blending: T.AdditiveBlending })
-      );
-      bm.position.set(Math.cos(a) * 8, 5.5, Math.sin(a) * 8 - 1);
-      bm.rotation.z = Math.cos(a) * 0.4;
-      sc4.add(bm);
+      // Barrido de grúa televisivo en 3 tramos sobre el plató 3D real del juego
+      let pos, look;
+      if (p < 0.30) {
+        // Tramo A: Ascensor transparente real bajando el 1.000.000 € hacia la mesa
+        const q = smooth(p / 0.30);
+        pos  = lerp3([-5.8, 5.1, 6.2], [-2.6, 1.75, 11.4], q);
+        look = lerp3([-4.2, 3.3, 0.7], [-0.4, 0.85, -1.0], q);
+      } else if (p < 0.72) {
+        // Tramo B: Gran plano grúa frontal del plató de 2 niveles (pantallón, 4 trampillas, foso cristal, 2 guardias, escaleras neón)
+        const q = smooth((p - 0.30) / 0.42);
+        if (q < 0.5) {
+          const r = smooth(q * 2);
+          pos  = lerp3([-2.6, 1.75, 11.4], [0.0, 0.72, 13.8], r);
+          look = lerp3([-0.4, 0.85, -1.0], [0.0, 0.55, -1.6], r);
+        } else {
+          const r = smooth((q - 0.5) * 2);
+          pos  = lerp3([0.0, 0.72, 13.8], [3.8, 2.35, 10.2], r);
+          look = lerp3([0.0, 0.55, -1.6], [0.0, 1.25, -1.2], r);
+        }
+      } else {
+        // Tramo C: Acercamiento hacia el presentador y la pareja concursante reales en el plató
+        const q = smooth((p - 0.72) / 0.28);
+        pos  = lerp3([3.8, 2.35, 10.2], [0.15, 1.85, 4.35], q);
+        look = lerp3([0.0, 1.25, -1.2], [0.0, 1.32, -0.45], q);
+      }
+      setLiveStudioCam(pos, look);
     }
 
     function renderAt(t) {
       flashEl.style.opacity = '0';
       cctvEl.style.display = t < 6.2 ? 'block' : 'none';
+
+      if (t < STUDIO_START) {
+        wrap.style.background = '#000';
+        canvas.style.opacity = '1';
+      }
 
       if (t < 3.2) {
         // Plano 1: Nave oscura B/N + furgón blindado
@@ -405,9 +401,9 @@
         camera.lookAt(0, 1.25, 14.0);
         if (p > 0.85) flashEl.style.opacity = String((p - 0.85) / 0.15);
         renderer.render(sc1, camera);
-      } else if (t < 10.2) {
+      } else if (t < 10.0) {
         // Plano 3: Transición neón 3D geométrica (a color)
-        const p = (t - 6.2) / 4.0;
+        const p = (t - 6.2) / 3.8;
         if (p < 0.08) flashEl.style.opacity = String(1 - p / 0.08);
         neonRings.forEach((r, idx) => { r.rotation.z = t * (idx % 2 ? 1.8 : -1.5) + idx; });
         spokes.rotation.z = -t * 1.2;
@@ -419,32 +415,22 @@
         camera.position.set(Math.sin(p * 3) * 0.8, Math.cos(p * 2) * 0.4, 7.2 - p * 2.2);
         camera.lookAt(0, 0, 0);
         renderer.render(sc2, camera);
-      } else if (t < 14.2) {
+      } else if (t < STUDIO_START) {
         // Plano 4: Logo 3D dorado metálico sobre maletín transparente lleno de euros
-        const p = (t - 10.2) / 4.0;
+        const p = (t - 10.0) / (STUDIO_START - 10.0);
         const ang = -0.42 + p * 0.84;
         logoHero.rotation.y = ang * 0.55;
         logoHero.rotation.x = -0.16 + p * 0.18;
         glint.position.x = -4.2 + p * 8.4;
         camera.position.set(Math.sin(ang) * 1.6, 0.4 - p * 0.2, 7.4 - p * 1.5);
         camera.lookAt(0, 0, 0);
-        if (p > 0.92) flashEl.style.opacity = String((p - 0.92) / 0.08);
+        if (p > 0.90) flashEl.style.opacity = String((p - 0.90) / 0.10);
         renderer.render(sc3, camera);
       } else {
-        // Plano 5: Entrada al plató 3D azul + bajada del ascensor transparente + plano general
-        const p = Math.min(1, (t - 14.2) / (TOTAL_DUR - 14.2));
+        // Plano 5: Barrido REAL dentro del propio plató 3D en vivo del juego
+        const p = Math.min(1, (t - STUDIO_START) / (TOTAL_DUR - STUDIO_START));
         if (p < 0.06) flashEl.style.opacity = String(1 - p / 0.06);
-        s4Car.position.y = 6.2 - Math.min(1, p * 1.45) * 4.95;
-        if (p < 0.55) {
-          const q = p / 0.55;
-          camera.position.set(-5.2 + q * 4.5, 5.4 - q * 2.4, 4.6 + q * 2.8);
-          camera.lookAt(-2.2 + q * 2.2, 3.8 - q * 2.2, 1.0 - q * 1.2);
-        } else {
-          const q = (p - 0.55) / 0.45;
-          camera.position.set(-0.7 + q * 0.7, 3.0 + q * 2.4, 7.4 + q * 3.8);
-          camera.lookAt(0, 1.8 + q * 1.2, -1.5 - q * 2.5);
-        }
-        renderer.render(sc4, camera);
+        enterLiveStudio(p);
       }
     }
 
@@ -454,16 +440,42 @@
     let resolver = null;
     let cabAudio = null;
 
+    function hideUiForCabecera() {
+      const m = document.getElementById('menu');
+      const o = document.getElementById('overlay');
+      savedMenuHidden = !m || m.classList.contains('hidden');
+      savedOverlayHidden = !o || o.classList.contains('hidden');
+      if (m) m.classList.add('hidden');
+      if (o) o.classList.add('hidden');
+      if (window.__aum && window.__aum.cam) savedCamMode = window.__aum.cam.mode;
+    }
+
+    function restoreUiAfterCabecera() {
+      const m = document.getElementById('menu');
+      const o = document.getElementById('overlay');
+      if (m && !savedMenuHidden) m.classList.remove('hidden');
+      if (o && !savedOverlayHidden) o.classList.remove('hidden');
+      if (window.__aum && window.__aum.cam && savedCamMode) {
+        window.__aum.cam.mode = savedCamMode;
+      }
+      if (window.__aum && window.__aum.host && window.__aum.host.userData) window.__aum.host.userData.mood = 'idle';
+      if (window.__aum && window.__aum.pair) {
+        window.__aum.pair.forEach(p => { if (p && p.userData) p.userData.mood = 'idle'; });
+      }
+    }
+
     function stop() {
       if (!running) return;
       running = false;
+      studioEntered = false;
       cancelAnimationFrame(rafId);
       wrap.style.display = 'none';
+      wrap.style.background = '#000';
+      canvas.style.opacity = '1';
       if (cabAudio) {
         try { cabAudio.pause(); cabAudio.currentTime = 0; } catch (e) {}
       }
-      // Baja también el ascensor real del plató al terminar la cabecera
-      if (window.__aumV2Plato) window.__aumV2Plato.dropElevator();
+      restoreUiAfterCabecera();
       if (resolver) { const r = resolver; resolver = null; r(); }
     }
 
@@ -473,7 +485,11 @@
       opts = opts || {};
       if (running) stop();
       running = true;
+      studioEntered = false;
+      hideUiForCabecera();
       wrap.style.display = 'block';
+      wrap.style.background = '#000';
+      canvas.style.opacity = '1';
       resize();
       startMs = performance.now();
 
@@ -504,12 +520,18 @@
     }
 
     function seek(sec) {
+      if (sec >= STUDIO_START) {
+        const m = document.getElementById('menu');
+        const o = document.getElementById('overlay');
+        if (m) m.classList.add('hidden');
+        if (o) o.classList.add('hidden');
+      }
       wrap.style.display = 'block';
       resize();
       renderAt(Math.max(0, Math.min(TOTAL_DUR - 0.05, sec)));
     }
 
-    return { play, stop, seek, get running() { return running; }, duration: TOTAL_DUR };
+    return { play, stop, seek, get running() { return running; }, duration: TOTAL_DUR, studioStart: STUDIO_START };
   }
 
   function boot() {
